@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GeneRx — Personalized Medicine Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #06070d;
+    --bg-2: #0d0f1a;
+    --bg-3: #141628;
+    --bg-card: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.07);
+    --border-2: rgba(255,255,255,0.12);
+    --text: #e8eaf4;
+    --text-2: #8b8fa8;
+    --text-3: #4a4e68;
+    --accent: #6366f1;
+    --accent-2: #818cf8;
+    --accent-glow: rgba(99,102,241,0.12);
+    --accent-border: rgba(99,102,241,0.3);
+    --green: #10b981;
+    --green-bg: rgba(16,185,129,0.1);
+    --green-border: rgba(16,185,129,0.25);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.1);
+    --amber-border: rgba(245,158,11,0.25);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --red-border: rgba(239,68,68,0.25);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Ambient glow */
+  body::before {
+    content: '';
+    position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    background: rgba(6,7,13,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--text); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo-dot { color: var(--accent-2); }
+  .logo-badge {
+    font-size: 0.65rem; font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    background: var(--accent-glow); color: var(--accent-2);
+    border: 1px solid var(--accent-border);
+    border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .nav-info { font-size: 0.8rem; color: var(--text-3); }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; position: relative; z-index: 1; }
+  .grid-2 { display: grid; grid-template-columns: 400px 1fr; gap: 2rem; align-items: start; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    backdrop-filter: blur(8px);
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card-title::before {
+    content: ''; display: inline-block;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ── HERO ── */
+  .hero { margin-bottom: 2.5rem; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 span { color: var(--accent-2); }
+  .hero p { font-size: 0.95rem; color: var(--text-2); max-width: 560px; line-height: 1.7; }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-size: 0.8rem; font-weight: 500; color: var(--text-2);
+    margin-bottom: 0.4rem; letter-spacing: 0.02em;
+  }
+  select, input {
+    width: 100%; padding: 0.7rem 1rem;
+    background: var(--bg-3); color: var(--text);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none; appearance: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+  select option { background: var(--bg-2); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* Gene section */
+  .gene-section { margin-top: 1.5rem; }
+  .gene-section-title {
+    font-size: 0.78rem; font-weight: 600; color: var(--accent-2);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 1rem; padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .gene-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+  .gene-row {
+    display: grid; grid-template-columns: 100px 1fr; gap: 0.75rem;
+    align-items: center;
+  }
+  .gene-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem; font-weight: 500; color: var(--accent-2);
+    padding: 0.4rem 0.6rem;
+    background: var(--accent-glow); border: 1px solid var(--accent-border);
+    border-radius: 6px; text-align: center;
+  }
+
+  /* Submit button */
+  .btn-analyze {
+    width: 100%; padding: 0.9rem;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    color: #fff; border: none; border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; margin-top: 1.5rem;
+    transition: opacity 0.2s, transform 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .btn-analyze:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── RESULTS ── */
+  #results { display: none; }
+
+  .result-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 1.75rem; gap: 1rem; flex-wrap: wrap;
+  }
+  .result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .risk-badge {
+    padding: 0.35rem 1rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .risk-Low    { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .risk-Moderate { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .risk-High   { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-border); }
+
+  /* Gene summary cards */
+  .gene-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .gene-summary-card {
+    padding: 1rem;
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .gene-summary-card .gene-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem; color: var(--accent-2); font-weight: 500; margin-bottom: 0.25rem;
+  }
+  .gene-summary-card .gene-variant {
+    font-size: 0.82rem; color: var(--text-2); margin-bottom: 0.4rem;
+  }
+  .gene-summary-card .gene-metabolizer {
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .met-low    { color: var(--green); }
+  .met-medium { color: var(--amber); }
+  .met-high   { color: var(--red); }
+
+  /* Drug recommendation cards */
+  .drug-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+  .drug-card {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem; align-items: start;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .drug-card:hover { border-color: var(--border-2); }
+  .drug-card.top { border-color: var(--accent-border); background: var(--accent-glow); }
+  .drug-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .drug-name .top-pick {
+    font-size: 0.65rem; padding: 0.15rem 0.5rem;
+    background: var(--accent); color: #fff;
+    border-radius: 4px; letter-spacing: 0.04em;
+  }
+  .drug-notes { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
+  .drug-note { margin-bottom: 0.2rem; padding-left: 0.75rem; position: relative; }
+  .drug-note::before { content: '→'; position: absolute; left: 0; color: var(--text-3); font-size: 0.75rem; }
+
+  /* Score bar */
+  .score-col { text-align: right; min-width: 80px; }
+  .score-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800; line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .score-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .score-bar { width: 80px; height: 4px; background: var(--border-2); border-radius: 2px; margin-top: 0.4rem; }
+  .score-fill { height: 100%; border-radius: 2px; transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+
+  .status-Recommended    { color: var(--green); }
+  .status-UseWithCaution { color: var(--amber); }
+  .status-Avoid          { color: var(--red); }
+
+  /* Loader */
+  .loader {
+    display: none; align-items: center; justify-content: center;
+    gap: 0.75rem; padding: 2rem;
+    font-size: 0.9rem; color: var(--text-2);
+  }
+  .loader.active { display: flex; }
+  .spin {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border-2);
+    border-top-color: var(--accent);
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.7rem; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 1.25rem; }
+    .main { padding: 2rem 1rem; }
+    .gene-row { grid-template-columns: 80px 1fr; }
+    .drug-card { grid-template-columns: 1fr; }
+    .score-col { text-align: left; }
+    .score-bar { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Gene<span class="logo-dot">Rx</span> <span class="logo-badge">Beta</span></a>
+  <span class="nav-info">Pharmacogenomics · CPIC Guidelines</span>
+</nav>
+
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Personalized <span>Medicine</span><br/>Recommendation Engine</h1>
+    <p>Enter a patient's genomic variants and clinical condition to receive evidence-based, pharmacogenomics-guided treatment recommendations. Powered by CPIC &amp; PharmGKB data.</p>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- ── INPUT FORM ── -->
+    <div class="card" id="formCard">
+      <div class="card-title">Patient Profile</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="age" value="45" min="1" max="120"/>
+        </div>
+        <div class="form-group">
+          <label>Sex</label>
+          <select id="sex">
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Clinical Condition</label>
+        <select id="condition" onchange="loadGenes()">
+          <option value="">— Select condition —</option>
+          {% for condition in conditions %}
+          <option value="{{ condition }}">{{ condition }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="gene-section" id="geneSection" style="display:none;">
+        <div class="gene-section-title">🧬 Genomic Variants</div>
+        <div class="gene-grid" id="geneGrid"></div>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyze()" disabled>
+        <span>⚡</span> Analyze & Get Recommendations
+      </button>
+    </div>
+
+    <!-- ── RESULTS PANEL ── -->
+    <div id="resultsPanel">
+      <!-- Loader -->
+      <div class="loader" id="loader">
+        <div class="spin"></div>
+        Analyzing genomic profile...
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="card" style="text-align:center; padding: 3rem 1.75rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🧬</div>
+        <div style="font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">No Analysis Yet</div>
+        <div style="font-size: 0.88rem; color: var(--text-2);">Select a condition and genomic variants,<br/>then click Analyze to see personalized recommendations.</div>
+      </div>
+
+      <!-- Results -->
+      <div id="results">
+
+        <!-- Summary header -->
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="result-header">
+            <div>
+              <div class="result-title" id="resultTitle">Analysis Results</div>
+              <div style="font-size: 0.85rem; color: var(--text-2); margin-top: 0.25rem;" id="resultMeta"></div>
+            </div>
+            <div>
+              <div class="risk-badge" id="riskBadge">Low Risk</div>
+            </div>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-2); padding: 0.75rem 1rem; background: var(--bg-3); border-radius: var(--radius-sm);" id="diseaseDesc"></div>
+        </div>
+
+        <!-- Gene summary -->
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-title">Genomic Profile Summary</div>
+          <div class="gene-summary-grid" id="geneSummaryGrid"></div>
+        </div>
+
+        <!-- Drug recommendations -->
+        <div class="card">
+          <div class="card-title">Treatment Recommendations</div>
+          <div class="drug-grid" id="drugGrid"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GENE_OPTIONS = {{ gene_options | tojson }};
+  const DISEASE_DATA = {{ disease_treatments | tojson }};
+
+  function loadGenes() {
+    const condition = document.getElementById('condition').value;
+    const geneSection = document.getElementById('geneSection');
+    const geneGrid    = document.getElementById('geneGrid');
+    const analyzeBtn  = document.getElementById('analyzeBtn');
+
+    if (!condition) {
+      geneSection.style.display = 'none';
+      analyzeBtn.disabled = true;
+      return;
+    }
+
+    const relevant = DISEASE_DATA[condition]?.relevant_genes || [];
+    geneGrid.innerHTML = '';
+
+    relevant.forEach(gene => {
+      const variants = GENE_OPTIONS[gene] || [];
+      const row = document.createElement('div');
+      row.className = 'gene-row';
+      row.innerHTML = `
+        <div class="gene-name">${gene}</div>
+        <select id="gene_${gene}">
+          ${variants.map((v, i) => `<option value="${v}" ${i===0?'selected':''}>${v}</option>`).join('')}
+        </select>
+      `;
+      geneGrid.appendChild(row);
+    });
+
+    geneSection.style.display = 'block';
+    analyzeBtn.disabled = false;
+  }
+
+  function analyze() {
+    const condition = document.getElementById('condition').value;
+    if (!condition) return;
+
+    const relevant = DISEASE_DATA[condition]?.relevant_genes || [];
+    const genes = {};
+    relevant.forEach(gene => {
+      const sel = document.getElementById(`gene_${gene}`);
+      if (sel) genes[gene] = sel.value;
+    });
+
+    const payload = {
+      condition,
+      age:  document.getElementById('age').value,
+      sex:  document.getElementById('sex').value,
+      genes,
+    };
+
+    document.getElementById('loader').classList.add('active');
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'none';
+
+    fetch('/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+    })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('loader').classList.remove('active');
+      if (data.success) renderResults(data.result);
+      else alert('Error: ' + data.error);
+    })
+    .catch(e => {
+      document.getElementById('loader').classList.remove('active');
+      alert('Request failed: ' + e.message);
+    });
+  }
+
+  function renderResults(r) {
+    document.getElementById('results').style.display = 'block';
+
+    document.getElementById('resultTitle').textContent = r.patient.condition;
+    document.getElementById('resultMeta').textContent =
+      `Patient: ${r.patient.age} yrs · ${r.patient.sex}`;
+
+    const riskBadge = document.getElementById('riskBadge');
+    riskBadge.textContent = r.overall_risk + ' Genomic Risk';
+    riskBadge.className = 'risk-badge risk-' + r.overall_risk;
+
+    document.getElementById('diseaseDesc').textContent = r.disease_description;
+
+    // Gene summary
+    const geneSummary = document.getElementById('geneSummaryGrid');
+    geneSummary.innerHTML = '';
+    Object.entries(r.gene_results).forEach(([gene, gdata]) => {
+      const riskClass = gdata.risk_level === 'low' ? 'met-low' : gdata.risk_level === 'medium' ? 'met-medium' : 'met-high';
+      geneSummary.innerHTML += `
+        <div class="gene-summary-card">
+          <div class="gene-label">${gene}</div>
+          <div class="gene-variant">${gdata.variant}</div>
+          <div class="gene-metabolizer ${riskClass}">${gdata.metabolizer_type}</div>
+        </div>
+      `;
+    });
+
+    // Drug recommendations
+    const drugGrid = document.getElementById('drugGrid');
+    drugGrid.innerHTML = '';
+    r.drug_recommendations.forEach((drug, idx) => {
+      const isTop = idx === 0;
+      const scoreColor = drug.score >= 70 ? 'var(--green)' : drug.score >= 45 ? 'var(--amber)' : 'var(--red)';
+      const statusKey  = drug.status.replace(/\s+/g, '');
+      const notesHtml  = drug.notes.map(n => `<div class="drug-note">${n}</div>`).join('');
+
+      const card = document.createElement('div');
+      card.className = 'drug-card' + (isTop ? ' top' : '');
+      card.innerHTML = `
+        <div>
+          <div class="drug-name">
+            ${drug.drug}
+            ${isTop ? '<span class="top-pick">TOP PICK</span>' : ''}
+          </div>
+          <div style="font-size:0.78rem; margin-bottom:0.5rem;" class="status-${statusKey}">${drug.status}</div>
+          <div class="drug-notes">${notesHtml}</div>
+        </div>
+        <div class="score-col">
+          <div class="score-val" style="color:${scoreColor}">${drug.score}</div>
+          <div class="score-label" style="color:var(--text-3)">/ 100</div>
+          <div class="score-bar">
+            <div class="score-fill" id="fill_${idx}" style="width:0;background:${scoreColor}"></div>
+          </div>
+        </div>
+      `;
+      drugGrid.appendChild(card);
+    });
+
+    // Animate score bars after render
+    setTimeout(() => {
+      r.drug_recommendations.forEach((drug, idx) => {
+        const fill = document.getElementById(`fill_${idx}`);
+        if (fill) fill.style.width = drug.score + '%';
+      });
+    }, 100);
+  }
+</script>
+</body>
+</html>
